@@ -21,6 +21,7 @@ namespace Core {
 
   class Display {
   public:
+    Display() = default;
     ~Display() noexcept;
 
     Display(const Display &other) = delete;
