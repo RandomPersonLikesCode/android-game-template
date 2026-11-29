@@ -3,9 +3,10 @@
 #pragma once
 
 #include <SDL3/SDL.h>
+#include <cstdint>
 
 namespace Core {
-  enum class DisplayError {
+  enum class DisplayError : std::uint8_t {
     Ok,
     VideoInitializationError,
     WindowCreationError,
@@ -21,6 +22,12 @@ namespace Core {
   class Display {
   public:
     ~Display() noexcept;
+
+    Display(const Display &other) = delete;
+    auto operator=(const Display &other) -> Display & = delete;
+
+    Display(const Display &&other) = delete;
+    auto operator=(const Display &&other) -> Display & = delete;
 
     [[nodiscard]]
     auto create(const char *title, int width, int height) -> DisplayError;

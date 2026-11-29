@@ -26,7 +26,7 @@ auto main(int argc, char **argv) -> int {
   while (event_handler.is_app_running()) {
     event_handler.handle_events();
 
-    if (!Core::Game::update(0.0f)) {
+    if (!Core::Game::update(0.0F)) {
       break;
     }
 
