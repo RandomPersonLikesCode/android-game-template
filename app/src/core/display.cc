@@ -53,6 +53,8 @@ namespace Core {
     return DisplayError::Ok;
   }
 
+  auto Display::swap_window() const -> void { SDL_GL_SwapWindow(window); }
+
   auto Display::get_size_in_px() const -> DisplaySizeInPx {
     int width{};
     int height{};
@@ -64,6 +66,4 @@ namespace Core {
       .height = height,
     };
   }
-
-  auto Display::get_window_ptr() const -> SDL_Window * { return window; }
 } // namespace Core

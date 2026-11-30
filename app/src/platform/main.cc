@@ -30,7 +30,7 @@ auto main(int argc, char **argv) -> int {
       break;
     }
 
-    SDL_GL_SwapWindow(primary_display.get_window_ptr());
+    primary_display.swap_window();
   }
 
   Core::Game::destroy();
