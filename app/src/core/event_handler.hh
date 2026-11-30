@@ -7,12 +7,12 @@
 namespace Core {
   class EventHandler {
   public:
-    auto handle_events() -> void;
+    void handle_events();
 
-    auto is_app_running() const -> bool;
+    bool is_app_running() const;
 
   private:
-    SDL_Event events{};
-    bool is_running{true};
+    SDL_Event events = {};
+    bool is_running = true;
   };
 } // namespace Core

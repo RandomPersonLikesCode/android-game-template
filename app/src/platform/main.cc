@@ -8,10 +8,10 @@
 #include <SDL3/SDL_main.h>
 
 auto main(int argc, char **argv) -> int {
-  Core::Display primary_display{};
+  Core::Display primary_display = {};
 
-  if (auto error{primary_display.create("Game Template", 800, 500)};
-      error != Core::DisplayError::Ok) {
+  if (auto error = primary_display.create("Game Template", 800, 500);
+      error != Core::DisplayStatus::Ok) {
     SDL_Log("Display error: %d", static_cast<int>(error));
     return 1;
   }
@@ -21,7 +21,7 @@ auto main(int argc, char **argv) -> int {
     return 1;
   }
 
-  Core::EventHandler event_handler{};
+  Core::EventHandler event_handler = {};
 
   while (event_handler.is_app_running()) {
     event_handler.handle_events();

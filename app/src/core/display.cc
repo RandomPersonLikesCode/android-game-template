@@ -13,12 +13,11 @@ namespace Core {
   }
 
   [[nodiscard]]
-  auto Display::create(const char *title, int width, int height)
-      -> DisplayError {
+  DisplayStatus Display::create(const char *title, int width, int height) {
     // Just to avoid double initialization when .create is called twice
     // or more
     if (window != nullptr || context != nullptr) {
-      return DisplayError::DoubleInitializationError;
+      return DisplayStatus::DoubleInitializationError;
     }
 
     SDL_SetHint(SDL_HINT_ANDROID_TRAP_BACK_BUTTON, "1");
@@ -31,33 +30,33 @@ namespace Core {
     SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
 
     if (!SDL_Init(SDL_INIT_VIDEO)) {
-      return DisplayError::VideoInitializationError;
+      return DisplayStatus::VideoInitializationError;
     }
 
     window = SDL_CreateWindow(title, width, height,
                               SDL_WINDOW_FULLSCREEN | SDL_WINDOW_OPENGL);
 
     if (window == nullptr) {
-      return DisplayError::WindowCreationError;
+      return DisplayStatus::WindowCreationError;
     }
 
     context = SDL_GL_CreateContext(window);
 
     if (context == nullptr) {
-      return DisplayError::ContextCreationError;
+      return DisplayStatus::ContextCreationError;
     }
 
     SDL_GL_MakeCurrent(window, context);
     SDL_GL_SetSwapInterval(1); // VSync
 
-    return DisplayError::Ok;
+    return DisplayStatus::Ok;
   }
 
-  auto Display::swap_window() const -> void { SDL_GL_SwapWindow(window); }
+  void Display::swap_window() const { SDL_GL_SwapWindow(window); }
 
-  auto Display::get_size_in_px() const -> DisplaySizeInPx {
-    int width{};
-    int height{};
+  DisplaySizeInPx Display::get_size_in_px() const {
+    int width = 0;
+    int height = 0;
 
     SDL_GetWindowSizeInPixels(window, &width, &height);
 

@@ -5,16 +5,14 @@
 #include <SDL3/SDL.h>
 
 namespace Core {
-  auto EventHandler::handle_events() -> void {
+  void EventHandler::handle_events() {
     while (SDL_PollEvent(&events)) {
       switch (events.type) {
         case SDL_EVENT_QUIT:
           is_running = false;
-
-        default:
       }
     }
   }
 
-  auto EventHandler::is_app_running() const -> bool { return is_running; }
+  bool EventHandler::is_app_running() const { return is_running; }
 } // namespace Core

@@ -6,7 +6,7 @@
 #include <cstdint>
 
 namespace Core {
-  enum class DisplayError : std::uint8_t {
+  enum class DisplayStatus : std::uint8_t {
     Ok,
     VideoInitializationError,
     WindowCreationError,
@@ -24,13 +24,13 @@ namespace Core {
     ~Display() noexcept;
 
     [[nodiscard]]
-    auto create(const char *title, int width, int height) -> DisplayError;
+    DisplayStatus create(const char *title, int width, int height);
 
-    auto swap_window() const -> void;
-    auto get_size_in_px() const -> DisplaySizeInPx;
+    void swap_window() const;
+    DisplaySizeInPx get_size_in_px() const;
 
   private:
-    SDL_Window *window{};
-    SDL_GLContext context{};
+    SDL_Window *window = nullptr;
+    SDL_GLContext context = nullptr;
   };
 } // namespace Core
