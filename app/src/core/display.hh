@@ -15,8 +15,8 @@ namespace Core {
   };
 
   struct DisplaySizeInPx {
-    int width{};
-    int height{};
+    int width;
+    int height;
   };
 
   class Display {
