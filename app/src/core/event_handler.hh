@@ -5,6 +5,7 @@
 #include <SDL3/SDL.h>
 
 namespace Core {
+  // Can be extended to use Observer, or whatever you prefer
   class EventHandler {
   public:
     void handle_events();
