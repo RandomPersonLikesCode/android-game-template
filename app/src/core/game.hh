@@ -5,7 +5,7 @@
 #include "./display.hh"
 
 namespace Core::Game {
-  auto create(DisplaySizeInPx display_size) -> bool;
-  auto update(float delta) -> bool;
-  auto destroy() -> void;
+  bool create(DisplaySizeInPx display_size);
+  bool update(float delta);
+  void destroy();
 } // namespace Core::Game

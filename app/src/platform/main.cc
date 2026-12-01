@@ -7,7 +7,7 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 
-auto main(int argc, char **argv) -> int {
+int main(int argc, char **argv) {
   Core::Display primary_display = {};
 
   if (auto error = primary_display.create("Game Template", 800, 500);
