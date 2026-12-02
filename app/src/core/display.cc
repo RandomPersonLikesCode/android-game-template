@@ -60,9 +60,6 @@ namespace Core {
 
     SDL_GetWindowSizeInPixels(window, &width, &height);
 
-    return {
-      .width = width,
-      .height = height,
-    };
+    return {width, height};
   }
 } // namespace Core
