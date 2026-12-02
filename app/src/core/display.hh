@@ -30,7 +30,7 @@ namespace Core {
     DisplaySizeInPx get_size_in_px() const;
 
   private:
-    SDL_Window *window = nullptr;
-    SDL_GLContext context = nullptr;
+    SDL_Window *window;
+    SDL_GLContext context;
   };
 } // namespace Core
