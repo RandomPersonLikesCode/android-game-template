@@ -8,9 +8,9 @@ namespace Core {
   // Can be extended to use Observer, or whatever you prefer
   class EventHandler {
   public:
-    void handle_events();
+    auto handle_events() -> void;
 
-    bool is_app_running() const;
+    auto is_app_running() const -> bool;
 
   private:
     SDL_Event events = {};

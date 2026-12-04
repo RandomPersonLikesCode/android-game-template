@@ -5,15 +5,9 @@
 #include <SDL3/SDL.h>
 
 namespace Core {
-  Display::~Display() noexcept {
-    SDL_GL_MakeCurrent(nullptr, nullptr);
-    SDL_GL_DestroyContext(context);
-    SDL_DestroyWindow(window);
-    SDL_Quit();
-  }
-
   [[nodiscard]]
-  DisplayStatus Display::create(const char *title, int width, int height) {
+  auto Display::create(const char *title, int width, int height)
+      -> DisplayStatus {
     // Just to avoid double initialization when .create is called twice
     // or more
     if (window != nullptr || context != nullptr) {
@@ -52,14 +46,24 @@ namespace Core {
     return DisplayStatus::Ok;
   }
 
-  void Display::swap_window() const { SDL_GL_SwapWindow(window); }
+  auto Display::destroy() -> void {
+    SDL_GL_MakeCurrent(nullptr, nullptr);
+    SDL_GL_DestroyContext(context);
+    SDL_DestroyWindow(window);
+    SDL_Quit();
+  }
 
-  DisplaySizeInPx Display::get_size_in_px() const {
+  auto Display::swap_window() const -> void { SDL_GL_SwapWindow(window); }
+
+  auto Display::get_size_in_px() const -> DisplaySizeInPx {
     int width = 0;
     int height = 0;
 
     SDL_GetWindowSizeInPixels(window, &width, &height);
 
-    return {width, height};
+    return {
+      .width = width,
+      .height = height,
+    };
   }
 } // namespace Core

@@ -21,13 +21,12 @@ namespace Core {
 
   class Display {
   public:
-    ~Display() noexcept;
-
     [[nodiscard]]
-    DisplayStatus create(const char *title, int width, int height);
+    auto create(const char *title, int width, int height) -> DisplayStatus;
+    auto destroy() -> void;
 
-    void swap_window() const;
-    DisplaySizeInPx get_size_in_px() const;
+    auto swap_window() const -> void;
+    auto get_size_in_px() const -> DisplaySizeInPx;
 
   private:
     SDL_Window *window;
