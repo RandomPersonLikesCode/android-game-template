@@ -25,7 +25,7 @@ auto main(int argc, char **argv) -> int {
     glViewport(0, 0, dp_size.width, dp_size.height);
   }
 
-  glClearColor(0.0F, 0.0F, 1.0F, 1.0F);
+  glClearColor(1.0F, 0.0F, 1.0F, 1.0F);
 
   while (event_handler.is_app_running()) {
     event_handler.handle_events();
