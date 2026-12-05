@@ -10,11 +10,13 @@ namespace Core {
       switch (events.type) {
         case SDL_EVENT_QUIT:
           is_running = false;
+
           break;
         case SDL_EVENT_KEY_DOWN:
           if (events.key.scancode == SDL_SCANCODE_AC_BACK) {
             is_running = false;
           }
+
           break;
         default:
           break;
