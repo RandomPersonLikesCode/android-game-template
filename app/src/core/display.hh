@@ -10,8 +10,7 @@ namespace Core {
     Ok,
     VideoInitializationError,
     WindowCreationError,
-    ContextCreationError,
-    DoubleInitializationError
+    ContextCreationError
   };
 
   struct DisplaySizeInPx {

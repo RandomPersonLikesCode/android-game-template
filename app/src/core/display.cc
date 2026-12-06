@@ -3,16 +3,17 @@
 #include "./display.hh"
 
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_assert.h>
 
 namespace Core {
   [[nodiscard]]
   auto Display::create(const char *title, int width, int height)
       -> DisplayStatus {
-    // Just to avoid double initialization when .create is called twice
-    // or more
-    if (window != nullptr || context != nullptr) {
-      return DisplayStatus::DoubleInitializationError;
-    }
+    // Avoid double init
+    // When window/context is not nullptr in the second
+    // call, it evaluates to false
+    SDL_assert((window == nullptr || context == nullptr) &&
+               "display is double-initialized");
 
     SDL_SetHint(SDL_HINT_ANDROID_TRAP_BACK_BUTTON, "1");
     SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
