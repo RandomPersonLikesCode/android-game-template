@@ -27,7 +27,7 @@ cmake --build build/ -j$CORES
 # Build the dex only once
 if [ "$FIRST_BUILD" = "1" ]; then
   find app/android/src/java -name "*.java" > build/java_src.txt
-  cp build/_deps/sdl3-build/SDL3-3.4.18.jar SDL3.jar
+  cp build/_deps/sdl3-build/SDL3-3.4.22.jar SDL3.jar
 
   javac --release 17 -cp $sdk_path:SDL3.jar -d build/obj \
       @build/java_src.txt
