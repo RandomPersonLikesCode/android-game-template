@@ -5,30 +5,23 @@
 #include <SDL3/SDL.h>
 #include <cstdint>
 
-namespace Core {
-  enum class DisplayStatus : std::uint8_t {
-    Ok,
-    VideoInitializationError,
-    WindowCreationError,
-    ContextCreationError
+namespace Core::Display {
+  enum class ReturnStatus : std::uint8_t {
+    OK,
+    VIDEO_INITIALIZATION_ERROR,
+    WINDOW_CREATION_ERROR,
+    CONTEXT_CREATION_ERROR
   };
 
-  struct DisplaySizeInPx {
+  struct SizeInPx {
     int width;
     int height;
   };
 
-  class Display {
-  public:
-    [[nodiscard]]
-    auto create(const char *title, int width, int height) -> DisplayStatus;
-    auto destroy() -> void;
+  [[nodiscard]]
+  auto Create(const char *title, int width, int height) -> ReturnStatus;
+  auto Destroy() -> void;
 
-    auto swap_window() const -> void;
-    auto get_size_in_px() const -> DisplaySizeInPx;
-
-  private:
-    SDL_Window *window;
-    SDL_GLContext context;
-  };
-} // namespace Core
+  auto SwapWindow() -> void;
+  auto GetSizeInPx() -> SizeInPx;
+} // namespace Core::Display

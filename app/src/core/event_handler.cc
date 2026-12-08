@@ -4,16 +4,21 @@
 
 #include <SDL3/SDL.h>
 
-namespace Core {
-  auto EventHandler::handle_events() -> void {
-    while (SDL_PollEvent(&events)) {
-      switch (events.type) {
+namespace {
+  SDL_Event events_g = {};
+  bool is_running = true;
+} // namespace
+
+namespace Core::EventHandler {
+  auto HandleEvents() -> void {
+    while (SDL_PollEvent(&events_g)) {
+      switch (events_g.type) {
         case SDL_EVENT_QUIT:
           is_running = false;
 
           break;
         case SDL_EVENT_KEY_DOWN:
-          if (events.key.scancode == SDL_SCANCODE_AC_BACK) {
+          if (events_g.key.scancode == SDL_SCANCODE_AC_BACK) {
             is_running = false;
           }
 
@@ -24,5 +29,5 @@ namespace Core {
     }
   }
 
-  auto EventHandler::is_app_running() const -> bool { return is_running; }
-} // namespace Core
+  auto IsAppRunning() -> bool { return is_running; }
+} // namespace Core::EventHandler

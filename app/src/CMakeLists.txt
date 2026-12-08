@@ -2,7 +2,7 @@ project("main")
 
 add_library("main" SHARED
   # Main
-  "platform/main.cc"
+  "main.cc"
   "core/display.cc"
   "core/event_handler.cc"
 
