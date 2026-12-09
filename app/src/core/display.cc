@@ -12,7 +12,7 @@ namespace {
 
 namespace Core::Display {
   [[nodiscard]]
-  auto Create(const char *title, int width, int height) -> ReturnStatus {
+  auto Create(const char *title, int width, int height) -> bool {
     // Avoid double init
     // When window/context is not nullptr in the second
     // call, it evaluates to false
@@ -29,26 +29,26 @@ namespace Core::Display {
     SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
 
     if (!SDL_Init(SDL_INIT_VIDEO)) {
-      return ReturnStatus::VIDEO_INITIALIZATION_ERROR;
+      return false;
     }
 
     window_g = SDL_CreateWindow(title, width, height,
                                 SDL_WINDOW_FULLSCREEN | SDL_WINDOW_OPENGL);
 
     if (window_g == nullptr) {
-      return ReturnStatus::WINDOW_CREATION_ERROR;
+      return false;
     }
 
     context_g = SDL_GL_CreateContext(window_g);
 
     if (context_g == nullptr) {
-      return ReturnStatus::CONTEXT_CREATION_ERROR;
+      return false;
     }
 
     SDL_GL_MakeCurrent(window_g, context_g);
     SDL_GL_SetSwapInterval(1); // Enable VSync
 
-    return ReturnStatus::OK;
+    return true;
   }
 
   auto Destroy() -> void {

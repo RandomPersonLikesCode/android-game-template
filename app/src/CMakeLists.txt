@@ -5,9 +5,11 @@ add_library("main" SHARED
   "main.cc"
   "core/display.cc"
   "core/event_handler.cc"
+  "core/renderer.cc"
 
   "core/display.hh"
   "core/event_handler.hh"
+  "core/renderer.hh"
 
   # Third-party
 )
