@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 
-#include "./core/display.hh"
-#include "./core/event_handler.hh"
 #include "./core/renderer.hh"
+#include "./platform/display.hh"
+#include "./platform/event_handler.hh"
 
 #include <GLES3/gl32.h>
 #include <SDL3/SDL.h>
@@ -10,28 +10,28 @@
 
 /*
  * TODO: if needed, split it into more proper one:
- *  Platform: Display, Logging, and InputHandler
- *  Core: Renderer, OpenGL stuff, physics
+ *  Platform: Display, Logging, and EventHandler
+ *  Core: Renderer, OpenGL stuff, Physics, ECS
  */
 
 auto main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) -> int {
-  if (!Core::Display::Create("Game Template", 800, 600)) {
+  if (!Platform::Display::Create("Game Template", 800, 600)) {
     SDL_Log("Failed to create display");
 
-    Core::Display::Destroy();
+    Platform::Display::Destroy();
     return 1;
   }
 
-  Core::Renderer::Create(Core::Display::GetSizeInPx());
+  Core::Renderer::Create(Platform::Display::GetSizeInPx());
 
-  while (Core::EventHandler::IsAppRunning()) {
-    Core::EventHandler::HandleEvents();
+  while (Platform::EventHandler::IsAppRunning()) {
+    Platform::EventHandler::HandleEvents();
 
     Core::Renderer::Render();
 
-    Core::Display::SwapWindow();
+    Platform::Display::SwapWindow();
   }
 
-  Core::Display::Destroy();
+  Platform::Display::Destroy();
   return 0;
 }

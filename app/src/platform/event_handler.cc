@@ -9,7 +9,7 @@ namespace {
   bool is_running = true;
 } // namespace
 
-namespace Core::EventHandler {
+namespace Platform::EventHandler {
   auto HandleEvents() -> void {
     while (SDL_PollEvent(&events_g)) {
       switch (events_g.type) {
@@ -30,4 +30,4 @@ namespace Core::EventHandler {
   }
 
   auto IsAppRunning() -> bool { return is_running; }
-} // namespace Core::EventHandler
+} // namespace Platform::EventHandler

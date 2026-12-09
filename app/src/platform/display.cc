@@ -10,7 +10,7 @@ namespace {
   SDL_GLContext context_g = nullptr;
 } // namespace
 
-namespace Core::Display {
+namespace Platform::Display {
   [[nodiscard]]
   auto Create(const char *title, int width, int height) -> bool {
     // Avoid double init
@@ -71,4 +71,4 @@ namespace Core::Display {
       .height = height,
     };
   }
-} // namespace Core::Display
+} // namespace Platform::Display

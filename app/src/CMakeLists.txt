@@ -3,12 +3,12 @@ project("main")
 add_library("main" SHARED
   # Main
   "main.cc"
-  "core/display.cc"
-  "core/event_handler.cc"
+  "platform/display.cc"
+  "platform/event_handler.cc"
   "core/renderer.cc"
 
-  "core/display.hh"
-  "core/event_handler.hh"
+  "platform/display.hh"
+  "platform/event_handler.hh"
   "core/renderer.hh"
 
   # Third-party

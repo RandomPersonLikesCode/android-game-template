@@ -3,9 +3,8 @@
 #pragma once
 
 #include <SDL3/SDL.h>
-#include <cstdint>
 
-namespace Core::Display {
+namespace Platform::Display {
   struct SizeInPx {
     int width;
     int height;
@@ -17,4 +16,4 @@ namespace Core::Display {
 
   auto SwapWindow() -> void;
   auto GetSizeInPx() -> SizeInPx;
-} // namespace Core::Display
+} // namespace Platform::Display
