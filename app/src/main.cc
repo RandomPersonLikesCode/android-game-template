@@ -4,7 +4,6 @@
 #include "./platform/display.hh"
 #include "./platform/event_handler.hh"
 
-#include <GLES3/gl32.h>
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 
