@@ -6,8 +6,8 @@
 #include <SDL3/SDL_assert.h>
 
 namespace {
-  SDL_Window *window_g = nullptr;
-  SDL_GLContext context_g = nullptr;
+  SDL_Window *window_g;
+  SDL_GLContext context_g;
 } // namespace
 
 namespace Platform::Display {

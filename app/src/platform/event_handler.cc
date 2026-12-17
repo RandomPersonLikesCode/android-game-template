@@ -5,7 +5,7 @@
 #include <SDL3/SDL.h>
 
 namespace {
-  SDL_Event events_g = {};
+  SDL_Event events_g;
   bool is_running = true;
 } // namespace
 
