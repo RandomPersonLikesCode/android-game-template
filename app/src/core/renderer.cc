@@ -7,7 +7,9 @@
 #include <GLES3/gl32.h>
 
 namespace Core::Renderer {
-  auto Create(Platform::Display::SizeInPx window_size) -> void {
+  auto Create() -> void {
+    auto window_size = Platform::Display::GetSizeInPx();
+
     glViewport(0, 0, window_size.width, window_size.height);
     glClearColor(0.0F, 0.0F, 1.0F, 1.0F);
   }

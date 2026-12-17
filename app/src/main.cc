@@ -21,7 +21,7 @@ auto main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) -> int {
     return 1;
   }
 
-  Core::Renderer::Create(Platform::Display::GetSizeInPx());
+  Core::Renderer::Create();
 
   while (Platform::EventHandler::IsAppRunning()) {
     Platform::EventHandler::HandleEvents();

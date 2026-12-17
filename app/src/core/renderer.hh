@@ -2,9 +2,7 @@
 
 #pragma once
 
-#include "../platform/display.hh"
-
 namespace Core::Renderer {
-  auto Create(Platform::Display::SizeInPx window_size) -> void;
+  auto Create() -> void;
   auto Render() -> void;
 } // namespace Core::Renderer
