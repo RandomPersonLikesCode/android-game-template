@@ -1,5 +1,3 @@
-project("main")
-
 add_library("main" SHARED
   # Main
   "main.cc"
