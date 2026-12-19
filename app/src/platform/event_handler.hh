@@ -5,7 +5,6 @@
 #include <SDL3/SDL.h>
 
 namespace Platform::EventHandler {
-  auto HandleEvents() -> void;
-  auto IsAppRunning() -> bool;
-
+  void handle_events();
+  bool is_running();
 } // namespace Platform::EventHandler

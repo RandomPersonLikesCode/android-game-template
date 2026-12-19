@@ -3,6 +3,6 @@
 #pragma once
 
 namespace Core::Renderer {
-  auto Create() -> void;
-  auto Render() -> void;
+  void create();
+  void render();
 } // namespace Core::Renderer

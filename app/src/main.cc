@@ -13,24 +13,24 @@
  *  Core: Renderer, OpenGL stuff, Physics, ECS
  */
 
-auto main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) -> int {
-  if (!Platform::Display::Create("Game Template", 800, 600)) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
+  if (!Platform::Display::create("Game Template", 800, 600)) {
     SDL_Log("Failed to create display");
 
-    Platform::Display::Destroy();
+    Platform::Display::destroy();
     return 1;
   }
 
-  Core::Renderer::Create();
+  Core::Renderer::create();
 
-  while (Platform::EventHandler::IsAppRunning()) {
-    Platform::EventHandler::HandleEvents();
+  while (Platform::EventHandler::is_running()) {
+    Platform::EventHandler::handle_events();
 
-    Core::Renderer::Render();
+    Core::Renderer::render();
 
-    Platform::Display::SwapWindow();
+    Platform::Display::swap_window();
   }
 
-  Platform::Display::Destroy();
+  Platform::Display::destroy();
   return 0;
 }

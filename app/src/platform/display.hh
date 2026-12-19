@@ -5,15 +5,15 @@
 #include <SDL3/SDL.h>
 
 namespace Platform::Display {
-  struct SizeInPx {
+  struct Dimension {
     int width;
     int height;
   };
 
   [[nodiscard]]
-  auto Create(const char *title, int width, int height) -> bool;
-  auto Destroy() -> void;
+  bool create(const char *title, int width, int height);
+  void destroy();
 
-  auto SwapWindow() -> void;
-  auto GetSizeInPx() -> SizeInPx;
+  void swap_window();
+  Dimension get_dimension_in_px();
 } // namespace Platform::Display

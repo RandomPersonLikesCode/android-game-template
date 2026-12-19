@@ -12,7 +12,7 @@ namespace {
 
 namespace Platform::Display {
   [[nodiscard]]
-  auto Create(const char *title, int width, int height) -> bool {
+  bool create(const char *title, int width, int height) {
     // Avoid double init
     // When window/context is not nullptr in the second
     // call, it evaluates to false
@@ -51,16 +51,16 @@ namespace Platform::Display {
     return true;
   }
 
-  auto Destroy() -> void {
+  void destroy() {
     SDL_GL_MakeCurrent(nullptr, nullptr);
     SDL_GL_DestroyContext(context_g);
     SDL_DestroyWindow(window_g);
     SDL_Quit();
   }
 
-  auto SwapWindow() -> void { SDL_GL_SwapWindow(window_g); }
+  void swap_window() { SDL_GL_SwapWindow(window_g); }
 
-  auto GetSizeInPx() -> SizeInPx {
+  Dimension get_dimension_in_px() {
     int width = 0;
     int height = 0;
 
