@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT
 
-#include "./renderer.hh"
+#include "./gfx.hh"
 
 #include "../platform/display.hh"
 
 #include <GLES3/gl32.h>
 
-namespace Core::Renderer {
+namespace Gfx {
   void create() {
     auto window_size = Platform::Display::get_dimension_in_px();
 
@@ -15,4 +15,4 @@ namespace Core::Renderer {
   }
 
   void render() { glClear(GL_COLOR_BUFFER_BIT); }
-} // namespace Core::Renderer
+} // namespace Gfx

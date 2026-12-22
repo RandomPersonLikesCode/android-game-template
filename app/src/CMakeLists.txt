@@ -3,11 +3,11 @@ add_library("main" SHARED
   "main.cc"
   "platform/display.cc"
   "platform/event_handler.cc"
-  "core/renderer.cc"
+  "gfx/gfx.cc"
 
   "platform/display.hh"
   "platform/event_handler.hh"
-  "core/renderer.hh"
+  "gfx/gfx.hh"
 
   # Third-party
 )

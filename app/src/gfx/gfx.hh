@@ -2,7 +2,7 @@
 
 #pragma once
 
-namespace Core::Renderer {
+namespace Gfx {
   void create();
   void render();
-} // namespace Core::Renderer
+} // namespace Gfx

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-#include "./core/renderer.hh"
+#include "./gfx/gfx.hh"
 #include "./platform/display.hh"
 #include "./platform/event_handler.hh"
 
@@ -10,7 +10,7 @@
 /*
  * TODO: if needed, split it into more proper one:
  *  Platform: Display, Logging, and EventHandler
- *  Core: Renderer, OpenGL stuff, Physics, ECS
+ *  Other namespace: Renderer, OpenGL stuff, Physics, ECS
  */
 
 int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
@@ -21,12 +21,12 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
     return 1;
   }
 
-  Core::Renderer::create();
+  Gfx::create();
 
   while (Platform::EventHandler::is_running()) {
     Platform::EventHandler::handle_events();
 
-    Core::Renderer::render();
+    Gfx::render();
 
     Platform::Display::swap_window();
   }
